@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  # 部署在 Nginx 之后：信任 X-Forwarded-Proto / X-Forwarded-Host，
+  # 否则 Tomcat 认为自己是 http://127.0.0.1:8080，会把同源请求误判成跨域。
+  forward-headers-strategy: framework
+  tomcat:
+    threads:
+      max: 80
+      min-spare: 8
+    # 请求体超限时让 Tomcat 先把剩余数据读掉，避免直接断连（代理侧会变成 502）
+    max-swallow-size: 20MB
+
+spring:
+  application:
+    name: toolbox
+  web:
+    resources:
+      static-locations: classpath:/static/
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+sqlite:
+  path: ./data/toolbox.db
+
+voice:
+  # 相对路径以启动目录（jar 所在目录）为基准，和 SQLite 放在同一个 data 下
+  path: ./data/voice
+
+arcade:
+  # 内部街机厅口令，用环境变量 ARCADE_PASSWORD 设置；留空则街机页不可用
+  password: ${ARCADE_PASSWORD:}
+  # ROM 放在 jar 同级目录，不进 jar、不进源码；文件名保持模拟器要求的原名
+  rom:
+    path: ./data/arcade/roms
+  # EmulatorJS 程序文件（开源程序，不含 ROM），同样放 jar 同级目录，自托管不依赖 CDN
+  emu:
+    path: ./data/arcade/emulatorjs
+
+logging:
+  level:
+    root: INFO
+    com.example.toolbox: INFO

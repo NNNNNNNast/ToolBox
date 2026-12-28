@@ -1,0 +1,33 @@
+# 前端依赖与构建产物
+node_modules/
+frontend/dist/
+
+# 后端构建产物（build.sh 会把 frontend/dist 同步到这里，并生成根目录 jar）
+backend/target/
+backend/src/main/resources/static/
+*.jar
+
+# 运行时数据：SQLite 数据库、语音留言、街机 ROM 与自托管模拟器
+data/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# IDE 与编辑器
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# DSH 产生的目录、文档与中间文件（不提交/推送）
+.dsh/
+.workbuddy/
+*.dsh.md
+.dsh-*
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
